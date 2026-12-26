@@ -48,7 +48,9 @@ cp -r stubs-smali/smali_classes2/* smali-out/smali_classes2/ 2>/dev/null || true
 mkdir -p smali-out/lib/armeabi-v7a
 SYSROOT="${NDK_SYSROOT:-}"
 if [ -n "$SYSROOT" ]; then
-  clang --target=armv7a-linux-androideabi22 --sysroot="$SYSROOT" -fPIC -shared \
+  NDK_CLANG="$(dirname "$SYSROOT")/bin/clang"
+  [ -x "$NDK_CLANG" ] || NDK_CLANG=clang
+  "$NDK_CLANG" --target=armv7a-linux-androideabi22 --sysroot="$SYSROOT" -fPIC -shared \
     -Wl,-soname,libshim.so -o smali-out/lib/armeabi-v7a/libshim.so \
     native-shim/shim.c native-shim/stubs.c -llog -landroid -ldl
 else
