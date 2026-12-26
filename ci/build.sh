@@ -102,12 +102,13 @@ for f in smali-out/smali/[n-z]*.smali; do mv "$f" smali-out/smali_classes3/; don
 rm -rf smali-out/build
 java -Xmx6g -jar "$APKTOOL_JAR" b -f -o "$WORK/unsigned.apk" smali-out > "$WORK/build.log" 2>&1 || { tail -30 "$WORK/build.log"; exit 1; }
 "$BT/zipalign" -f -p 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
-if [ ! -f "$WORK/ci.keystore" ]; then
-  keytool -genkeypair -keystore "$WORK/ci.keystore" -alias ci -keyalg RSA -keysize 2048 \
-    -validity 3650 -storepass android -keypass android -dname "CN=chromium-lollipop-ci" >/dev/null 2>&1
+KS="${KEYSTORE:-$WORK/ci.keystore}"; KS_PASS="${KEYSTORE_PASS:-android}"; KS_ALIAS="${KEY_ALIAS:-ci}"
+if [ ! -f "$KS" ]; then
+  keytool -genkeypair -keystore "$KS" -alias "$KS_ALIAS" -keyalg RSA -keysize 2048 \
+    -validity 3650 -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=sodium" >/dev/null 2>&1
 fi
 OUT="${OUT_APK:-builds/chromium-lollipop.apk}"
-"$BT/apksigner" sign --ks "$WORK/ci.keystore" --ks-pass pass:android --key-pass pass:android \
+"$BT/apksigner" sign --ks "$KS" --ks-key-alias "$KS_ALIAS" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
   --v1-signing-enabled true --v2-signing-enabled true --out "$OUT" "$WORK/aligned.apk"
 ls -l "$OUT"; sha256sum "$OUT"
 "$BT/aapt2" dump badging "$OUT" 2>/dev/null | head -4 || true

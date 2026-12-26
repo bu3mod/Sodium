@@ -2,8 +2,8 @@
 
 Android 5.1–7.0 向け Chromium 162 非公式移植 / Unofficial port of a Chromium 162 snapshot to Android 5.1–7.0.
 
-> **Disclaimer / 注意**: This is an unofficial, experimental modification. It is **not affiliated with or endorsed by Google**. Chrome and Chromium are trademarks of Google LLC. **This repository contains only the shim/patch source and build scripts** — no APK is committed here or attached to releases. The GitHub Actions workflow builds an APK from an official Chromium snapshot and stores it as a temporary workflow artifact for the person who ran the build.
-> 本リポジトリは非公式・実験的な改造です。Googleとは無関係で、承認も受けていません。リポジトリ内やリリースにAPKは含まれていません。GitHub Actionsが公式ChromiumスナップショットからAPKをビルドし、実行した人向けに一時的なアーティファクトとして保存します。
+> **Disclaimer / 注意**: This is an unofficial, experimental modification. It is **not affiliated with or endorsed by Google**. Chrome and Chromium are trademarks of Google LLC. APK builds are published on the [Releases](https://github.com/bu3mod/Sodium/releases) page, built by GitHub Actions from an official Chromium snapshot with the patches in this repository. The app inside the APK still identifies itself as Chromium; Sodium is the name of this unofficial port.
+> 本リポジトリは非公式・実験的な改造です。Googleとは無関係で、承認も受けていません。APKは[Releases](https://github.com/bu3mod/Sodium/releases)で配布しています。GitHub Actionsが公式Chromiumスナップショットに本リポジトリのパッチを適用してビルドしたものです。APK内のアプリ表示はChromiumのままで、Sodiumはこの非公式移植の名前です。
 
 ## What this is / 概要
 
