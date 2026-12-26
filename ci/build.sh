@@ -18,7 +18,16 @@ APKTOOL_JAR="${APKTOOL_JAR:-$WORK/apktool.jar}"
 if [ ! -f "$APKTOOL_JAR" ]; then
   curl -fL https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o "$APKTOOL_JAR"
 fi
-BT="${BUILD_TOOLS:?set BUILD_TOOLS to Android build-tools dir}"
+BT="${BUILD_TOOLS:-}"
+if [ ! -x "$BT/zipalign" ]; then
+  for sdk in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Android/Sdk" /usr/local/lib/android/sdk; do
+    [ -n "$sdk" ] || continue
+    cand=$(ls -d "$sdk"/build-tools/* 2>/dev/null | sort -V | tail -1)
+    if [ -n "$cand" ] && [ -x "$cand/zipalign" ]; then BT="$cand"; break; fi
+  done
+fi
+echo "build-tools: ${BT:-none}"
+[ -x "$BT/zipalign" ] || { echo "ERROR: zipalign not found (BUILD_TOOLS=$BT)"; exit 1; }
 ln -sfn "$ROOT/data" logs
 java -Xmx6g -jar "$APKTOOL_JAR" d -r -f -o smali-out "$APK" > "$WORK/decompile.log" 2>&1
 python3 tools/patch_manifest.py smali-out/AndroidManifest.xml smali-out/AndroidManifest.xml 22 0
