@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ['v*']
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,16 +21,38 @@ jobs:
           sudo apt-get install -y -qq patchelf clang lld unzip curl
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager \
             "build-tools;35.0.0" "platforms;android-22" "ndk;27.2.12479018" >/dev/null
+      - name: Decode signing key
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/sodium-release.keystore"
       - name: Build
         env:
           BUILD_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/35.0.0
           NDK_SYSROOT: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot
+          KEYSTORE: ${{ runner.temp }}/sodium-release.keystore
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: sodium
         run: |
           chmod +x ci/build.sh tools/*.sh 2>/dev/null || true
           bash ci/build.sh
+          sha256sum builds/chromium-lollipop.apk > builds/chromium-lollipop.apk.sha256
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: chromium-lollipop-apk
           path: builds/chromium-lollipop.apk
           retention-days: 30
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            builds/chromium-lollipop.apk
+            builds/chromium-lollipop.apk.sha256
+          body: |
+            Sodium — unofficial port of Chromium 162 to Android 5.1–7.0 (arm, API 22+).
+            Not affiliated with or endorsed by Google. Chrome and Chromium are trademarks of Google LLC.
+            The app inside the APK still identifies itself as Chromium; Sodium is the name of this unofficial port.
+            Chromium is licensed under BSD 3-Clause; see LICENSE and THIRD_PARTY_NOTICES.md in this repository.
+            Verified on Galaxy Note II LTE (CM12.1, Android 5.1) and Sharp SH-01J (stock Android 5.1).
