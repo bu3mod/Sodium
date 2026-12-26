@@ -22,7 +22,9 @@ jobs:
         env:
           BUILD_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/35.0.0
           NDK_SYSROOT: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot
-        run: ./ci/build.sh
+        run: |
+          chmod +x ci/build.sh tools/*.sh 2>/dev/null || true
+          bash ci/build.sh
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
