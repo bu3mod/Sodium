@@ -1,0 +1,20 @@
+name: Feature request / 機能要望
+description: Suggest an improvement / 改善の提案
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What do you want? / 何がほしいですか
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why? / 理由・用途
+  - type: input
+    id: device
+    attributes:
+      label: Your device and Android version / 使用端末とAndroidバージョン
+      placeholder: "例: Sharp SH-01J, Android 5.1.1"

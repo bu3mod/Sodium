@@ -1,0 +1,103 @@
+name: Bug report / 不具合報告
+description: Report a crash or malfunction / クラッシュや不具合の報告
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Sodium is an unofficial port; please include your environment so the issue can be reproduced.
+        報告ありがとうございます。Sodiumは非公式移植です。再現のため動作環境を記入してください。
+  - type: input
+    id: device
+    attributes:
+      label: Device / 端末
+      description: Model name and number, e.g. Galaxy Note II LTE (GT-N7105), Sharp SH-01J
+      placeholder: "例: Galaxy Note II LTE (GT-N7105)"
+    validations:
+      required: true
+  - type: dropdown
+    id: android
+    attributes:
+      label: Android version / Androidバージョン
+      options:
+        - "5.1 (API 22)"
+        - "5.1.1 (API 22)"
+        - "6.0 (API 23)"
+        - "7.0 (API 24)"
+        - "7.1 (API 25)"
+        - "Other / その他"
+    validations:
+      required: true
+  - type: input
+    id: rom
+    attributes:
+      label: ROM / ROMの種類
+      description: Stock or custom ROM name and version, e.g. stock docomo, CM12.1-20261226
+      placeholder: "例: 純正 / CM12.1"
+    validations:
+      required: true
+  - type: input
+    id: sodium_version
+    attributes:
+      label: Sodium version / Sodiumのバージョン
+      description: Release tag or APK file name, e.g. v0.1.0
+      placeholder: "例: v0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: abi
+    attributes:
+      label: CPU architecture / CPUアーキテクチャ
+      options:
+        - "armeabi-v7a (32-bit ARM)"
+        - "arm64-v8a (64-bit ARM)"
+        - "x86 / x86_64"
+        - "Unknown / 不明"
+  - type: input
+    id: ram
+    attributes:
+      label: RAM / メモリ容量
+      placeholder: "例: 1GB / 2GB"
+  - type: dropdown
+    id: crash_type
+    attributes:
+      label: What happens / 症状
+      options:
+        - "Crashes immediately on launch / 起動直後に落ちる"
+        - "Crashes while browsing / 閲覧中に落ちる"
+        - "Crashes on video playback / 動画再生で落ちる"
+        - "Crashes on text input / 文字入力で落ちる"
+        - "Page does not render (white/black) / ページが描画されない"
+        - "Very slow / freeze / 非常に重い・固まる"
+        - "Other / その他"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 再現手順
+      description: What you did, in order. Include the URL if a specific page triggers it.
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 期待した動作
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logcat / logs (optional) / ログ（任意）
+      description: |
+        If you can, attach logcat around the crash (FATAL EXCEPTION / Fatal signal lines).
+        可能であればクラッシュ前後のlogcat（FATAL EXCEPTION / Fatal signal の行）を貼ってください。
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist / 確認事項
+      options:
+        - label: I searched existing issues for the same problem / 同じ問題の既存Issueを検索した
+          required: true
+        - label: This is the latest release / 最新リリースで発生している
