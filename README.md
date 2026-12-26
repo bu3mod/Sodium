@@ -2,8 +2,8 @@
 
 Android 5.1–7.0 向け Chromium 162 非公式移植 / Unofficial port of a Chromium 162 snapshot to Android 5.1–7.0.
 
-> **Disclaimer / 注意**: This is an unofficial, experimental modification. It is **not affiliated with or endorsed by Google**. Chrome and Chromium are trademarks of Google LLC. **No APK is distributed in this repository** — only the shim/patch source and build scripts. You build the APK yourself from an official Chromium snapshot.
-> 本リポジトリは非公式・実験的な改造です。Googleとは無関係で、承認も受けていません。APKは配布しておらず、公式Chromiumスナップショットから各自でビルドしてください。
+> **Disclaimer / 注意**: This is an unofficial, experimental modification. It is **not affiliated with or endorsed by Google**. Chrome and Chromium are trademarks of Google LLC. **This repository contains only the shim/patch source and build scripts** — no APK is committed here or attached to releases. The GitHub Actions workflow builds an APK from an official Chromium snapshot and stores it as a temporary workflow artifact for the person who ran the build.
+> 本リポジトリは非公式・実験的な改造です。Googleとは無関係で、承認も受けていません。リポジトリ内やリリースにAPKは含まれていません。GitHub Actionsが公式ChromiumスナップショットからAPKをビルドし、実行した人向けに一時的なアーティファクトとして保存します。
 
 ## What this is / 概要
 
