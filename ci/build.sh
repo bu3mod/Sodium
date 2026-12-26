@@ -47,7 +47,17 @@ cp -r stubs-smali/smali_classes2/* smali-out/smali_classes2/ 2>/dev/null || true
 # native shim
 mkdir -p smali-out/lib/armeabi-v7a
 SYSROOT="${NDK_SYSROOT:-}"
-if [ -n "$SYSROOT" ]; then
+# workflow may pass a bogus sysroot if ANDROID_HOME was empty at env-expansion time;
+# recover by locating the NDK under the SDK root ourselves
+if [ ! -d "$SYSROOT/usr/lib" ]; then
+  for sdk in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Android/Sdk" /usr/local/lib/android/sdk; do
+    [ -n "$sdk" ] || continue
+    cand=$(ls -d "$sdk"/ndk/*/toolchains/llvm/prebuilt/*/sysroot 2>/dev/null | sort -V | tail -1)
+    if [ -n "$cand" ]; then SYSROOT="$cand"; break; fi
+  done
+fi
+echo "NDK sysroot: ${SYSROOT:-none}"
+if [ -n "$SYSROOT" ] && [ -d "$SYSROOT/usr/lib" ]; then
   NDK_CLANG="$(dirname "$SYSROOT")/bin/clang"
   [ -x "$NDK_CLANG" ] || NDK_CLANG=clang
   "$NDK_CLANG" --target=armv7a-linux-androideabi22 --sysroot="$SYSROOT" -fPIC -shared \
