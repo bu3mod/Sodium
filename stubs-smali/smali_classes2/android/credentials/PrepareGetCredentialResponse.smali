@@ -1,0 +1,20 @@
+.class public Landroid/credentials/PrepareGetCredentialResponse;
+.super Ljava/lang/Object;
+
+.method public constructor <init>()V
+    .locals 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    return-void
+.end method
+
+.method public hasCredentialResults(Ljava/lang/String;)Z
+    .locals 2
+    const/4 v0, 0x0
+    return v0
+.end method
+
+.method public hasAuthenticationResults()Z
+    .locals 2
+    const/4 v0, 0x0
+    return v0
+.end method

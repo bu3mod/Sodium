@@ -1,0 +1,11 @@
+builds/
+logs/
+tmp-build/
+smali-out/
+*.apk
+*.keystore
+*.jks
+*.so
+__pycache__/
+chrome-android.zip
+chromium-*/
