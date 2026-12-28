@@ -3,6 +3,7 @@
 # Env: APKTOOL_JAR (default: download), BUILD_TOOLS (dir with zipalign/apksigner),
 #      SNAPSHOT_ZIP (local zip instead of download), OUT_APK
 set -euo pipefail
+export PYTHONHASHSEED=0  # transform scripts iterate sets; keep output deterministic
 cd "$(dirname "$0")/.."
 ROOT=$PWD; WORK=$ROOT/.ci-work; mkdir -p "$WORK" builds
 REV=1782418
@@ -53,6 +54,9 @@ mkdir -p smali-out/smali_classes2/shim
 cp -r shim-smali/smali/shim/* smali-out/smali_classes2/shim/
 cp -r stubs-smali/smali/* smali-out/smali/ 2>/dev/null || true
 cp -r stubs-smali/smali_classes2/* smali-out/smali_classes2/ 2>/dev/null || true
+# accumulated manual smali edits to the device-verified v127 tree
+# (without this the APK crashes at launch: Application.getProcessName etc.)
+python3 tools/apply_smali_patch.py data/smali-v127.patch.gz.b64
 # native shim
 mkdir -p smali-out/lib/armeabi-v7a
 SYSROOT="${NDK_SYSROOT:-}"
@@ -85,6 +89,22 @@ else
     -Wl,-soname,libshim.so -o smali-out/lib/armeabi-v7a/libshim.so \
     native-shim/shim.c native-shim/stubs.c ${SHIM_STUB_LIBS:?set NDK_SYSROOT or SHIM_STUB_LIBS}
 fi
+# stub libs: libchrome DT_NEEDED includes libaaudio/libbinder_ndk (API 26+);
+# without bundled stubs the loader fails on API 22
+echo "int __shim_dummy_;" > "$WORK/dummy.c"
+for name in libaaudio libbinder_ndk; do
+  if [ -n "$SYSROOT" ] && [ -d "$SYSROOT/usr/lib" ]; then
+    "${NDK_CLANG:-clang}" --target=armv7a-linux-androideabi22 --sysroot="$SYSROOT" -fPIC -shared \
+      -nostdlib -Wl,-soname,$name.so -o "smali-out/lib/armeabi-v7a/$name.so" "$WORK/dummy.c"
+  else
+    clang --target=armv7a-linux-androideabi -fPIC -shared -nostdlib -fuse-ld=lld \
+      -Wl,-soname,$name.so -o "smali-out/lib/armeabi-v7a/$name.so" "$WORK/dummy.c" \
+      "$BT/../platforms/android-22/arch-arm/usr/lib/libc.so" || \
+    clang --target=armv7a-linux-androideabi -fPIC -shared -nostdlib -fuse-ld=lld \
+      -Wl,-soname,$name.so -o "smali-out/lib/armeabi-v7a/$name.so" "$WORK/dummy.c" ${SHIM_STUB_LIBS:?}
+  fi
+done
+ls -l smali-out/lib/armeabi-v7a/
 # native libs from snapshot + patches
 mkdir -p "$WORK/apklib" && unzip -q -o "$APK" "lib/armeabi-v7a/*" -d "$WORK/apklib" && SRC="$WORK/apklib/lib/armeabi-v7a"
 for f in libchrome.so libchromium_android_linker.so libcrashpad_handler_trampoline.so; do
