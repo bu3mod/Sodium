@@ -1815,3 +1815,11 @@
     move-result-object v0
     return-object v0
 .end method
+
+.method public static createBitmap(IILandroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;
+    .locals 1
+    invoke-static {p0, p1, p2}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+    move-result-object v0
+    invoke-virtual {v0, p3}, Landroid/graphics/Bitmap;->setHasAlpha(Z)V
+    return-object v0
+.end method

@@ -58,6 +58,7 @@ cp -r stubs-smali/smali_classes2/* smali-out/smali_classes2/ 2>/dev/null || true
 # (without this the APK crashes at launch: Application.getProcessName etc.)
 python3 tools/apply_smali_patch.py data/smali-v127.patch.gz.b64
 python3 tools/patch_asserts.py
+python3 tools/patch_bitmap_create.py
 # native shim
 mkdir -p smali-out/lib/armeabi-v7a
 SYSROOT="${NDK_SYSROOT:-}"
