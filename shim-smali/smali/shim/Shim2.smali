@@ -464,9 +464,13 @@
 
 .method public static m164(Landroid/content/res/Configuration;)Landroid/os/LocaleList;
     .locals 2
-    new-instance v0, Landroid/os/LocaleList;
-    invoke-direct {v0}, Landroid/os/LocaleList;-><init>()V
-    return-object v0
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+    move-result-object v0
+    filled-new-array {v0}, [Ljava/util/Locale;
+    move-result-object v0
+    new-instance v1, Landroid/os/LocaleList;
+    invoke-direct {v1, v0}, Landroid/os/LocaleList;-><init>([Ljava/util/Locale;)V
+    return-object v1
 .end method
 
 .method public static m165(Landroid/content/res/Configuration;)Z
@@ -672,9 +676,13 @@
 
 .method public static m198(Landroid/graphics/Paint;)Landroid/os/LocaleList;
     .locals 2
-    new-instance v0, Landroid/os/LocaleList;
-    invoke-direct {v0}, Landroid/os/LocaleList;-><init>()V
-    return-object v0
+    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+    move-result-object v0
+    filled-new-array {v0}, [Ljava/util/Locale;
+    move-result-object v0
+    new-instance v1, Landroid/os/LocaleList;
+    invoke-direct {v1, v0}, Landroid/os/LocaleList;-><init>([Ljava/util/Locale;)V
+    return-object v1
 .end method
 
 .method public static m199(Landroid/graphics/Paint;Landroid/graphics/BlendMode;)V
