@@ -116,6 +116,7 @@ done
 python3 tools/patch_tls.py smali-out/lib/armeabi-v7a/libchrome.so
 python3 tools/elf_fix.py smali-out/lib/armeabi-v7a/libchrome.so smali-out/lib/armeabi-v7a/libcrashpad_handler_trampoline.so
 python3 tools/patch_libchrome.py smali-out/lib/armeabi-v7a/libchrome.so
+python3 tools/patch_linker_libandroid.py smali-out/lib/armeabi-v7a/libchromium_android_linker.so
 python3 tools/patch_gpu_null_guard.py || echo "WARN: gpu guard failed"
 # split classes.dex overflow into classes3 (64k method/string limit on old ART)
 mkdir -p smali-out/smali_classes3
